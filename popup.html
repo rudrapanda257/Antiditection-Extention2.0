@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 380px;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .status-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #4CAF50;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .toggle {
+            position: relative;
+            width: 50px;
+            height: 26px;
+        }
+        
+        .toggle input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.3);
+            transition: .4s;
+            border-radius: 26px;
+        }
+        
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        
+        input:checked + .slider {
+            background-color: #4CAF50;
+        }
+        
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 11px;
+            opacity: 0.8;
+            text-transform: uppercase;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .feature-list {
+            font-size: 11px;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .feature-list li {
+            margin: 4px 0;
+        }
+        
+        .protection-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            font-size: 11px;
+        }
+        
+        .protection-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🛡️ Ultimate Shield</h1>
+        <p>Maximum Privacy Protection</p>
+    </div>
+    
+    <div class="card">
+        <div class="status-row">
+            <span style="font-size: 14px; font-weight: 500;">
+                <span class="status-indicator"></span>
+                Shield Antidetection 🛡️
+            </span>
+            <label class="toggle">
+                <input type="checkbox" id="enableToggle" checked>
+                <span class="slider"></span>
+            </label>
+        </div>
+        <div style="font-size: 12px; opacity: 0.8; margin-top: 10px;">
+            All detection methods Compromised
+        </div>
+    </div>
+    
+    <div class="card">
+        <h3 style="margin-bottom: 12px; font-size: 16px;">🔒 Active Protections</h3>
+        <div class="protection-grid">
+            <div class="protection-item">✅ Focus/Blur</div>
+            <div class="protection-item">✅ Keyboard</div>
+            <div class="protection-item">✅ Clipboard</div>
+            <div class="protection-item">✅ Right-Click</div>
+            <div class="protection-item">✅ Alt+Tab</div>
+            <div class="protection-item">✅ Mouse Track</div>
+            <div class="protection-item">✅ DevTools</div>
+            <div class="protection-item">✅ Visibility</div>
+        </div>
+    </div>
+    
+    <div class="card">
+        <h3 style="margin-bottom: 10px; font-size: 16px;">📊 Statistics</h3>
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number" id="blockedToday">0</div>
+                <div class="stat-label">Blocked Today</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="totalBlocked">0</div>
+                <div class="stat-label">Total Blocked</div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 12px; font-size: 12px; opacity: 0.8;">
+            <span id="sitesCount">0</span> sites protected
+        </div>
+    </div>
+    
+    <div class="card">
+        <h3 style="margin-bottom: 10px; font-size: 14px;">⚠️ What's Hidden:</h3>
+        <ul class="feature-list">
+            <li>🔹 Tab switching (Alt+Tab, 3-finger swipe)</li>
+            <li>🔹 Copy/Paste operations (Ctrl+C/V)</li>
+            <li>🔹 Window focus changes</li>
+            <li>🔹 Keyboard shortcuts</li>
+            <li>🔹 Mouse leaving window</li>
+            <li>🔹 DevTools opening (F12)</li>
+        </ul>
+    </div>
+    
+    <button id="testBtn">🧪 Open Test Page</button>
+    <button id="resetBtn">🔄 Reset Statistics</button>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
